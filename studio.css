@@ -90,3 +90,4 @@ body.ds-home{margin:0;background:var(--ds-paper);color:var(--ds-ink);font:17px/1
   .ds-nav{gap:14px;font-size:14px}
   .ds-room.next{min-height:0}
 }
+@media (max-width:420px){.ds-wordmark{font-size:16px;gap:8px}.ds-wordmark svg{width:24px;height:24px}.ds-nav{gap:12px}}
