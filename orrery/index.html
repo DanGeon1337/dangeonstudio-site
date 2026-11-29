@@ -3,18 +3,194 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Orrery</title>
-<link rel="stylesheet" href="../style.css">
+<title>Orrery: Daily Astrology</title>
+<meta name="description" content="Orrery is a calm, private astrology app. Your daily reading at a glance and your full birth chart a tap away. Your birth details stay on your phone.">
+<script>
+  // Match the app: the page's colors follow the time of day (dawn, day, dusk, night).
+  (function(){
+    var s=new URLSearchParams(location.search).get('sky');
+    if(!/^(dawn|day|dusk|night)$/.test(s||'')){
+      var h=new Date().getHours();
+      s=h>=5&&h<9?'dawn':h>=9&&h<17?'day':h>=17&&h<21?'dusk':'night';
+    }
+    document.documentElement.setAttribute('data-sky',s);
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..750&family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/studio.css">
+<link rel="stylesheet" href="/orrery/orrery.css">
+<link rel="icon" href="/orrery/icon.png">
 </head>
-<body>
+<body class="orrery">
+<header class="ds-bar">
+  <a class="ds-wordmark" href="/" aria-label="Dangeon Studio home">
+    <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="1.5" y="1.5" width="25" height="25" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><rect x="11" y="13.5" width="6" height="13" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+    Dangeon Studio
+  </a>
+  <nav class="ds-nav" aria-label="Main">
+    <a href="/orrery/" aria-current="page">Orrery</a>
+    <a href="/verimeet/">VeriMeet</a>
+    <a href="mailto:hello@dangeonstudio.com">Contact</a>
+  </nav>
+</header>
+
 <main>
-<img class="mark" src="icon.png" alt="">
-<div class="label">Orrery</div>
-<h1>Orrery</h1>
-<p class="muted">A calm, private astrology app. Your chart stays on your phone.</p>
-<p><a class="store" href="https://play.google.com/store/apps/details?id=app.orrery.orrery">Get it on Google Play</a></p>
-<p class="muted small">Free to download. iPhone version coming soon.</p>
-<p class="links"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="mailto:hello@dangeonstudio.com">Contact</a></p>
+  <section class="o-hero">
+    <div>
+      <img class="o-icon" src="/orrery/icon.png" alt="">
+      <h1>Orrery</h1>
+      <p class="o-tagline">Understand yourself.<br>Understand your day.</p>
+      <p class="o-lede">A calm, private astrology app. See your day at a glance each morning, and open your full birth chart whenever you want to go deeper. No account, no ads, and your birth details never leave your phone.</p>
+      <div class="o-get">
+        <a class="o-store" href="https://play.google.com/store/apps/details?id=app.orrery.orrery">Get it on Google Play</a>
+        <small>Free to download. iPhone version coming soon.</small>
+      </div>
+      <p class="o-skynote" id="skynote">This page follows the time of day where you are, the same way the app's sky does.</p>
+    </div>
+    <svg class="o-sky" viewBox="0 0 400 400" role="img" aria-label="An orrery: planets circling the Sun">
+      <circle class="ring" cx="200" cy="200" r="62"/>
+      <circle class="ring" cx="200" cy="200" r="106"/>
+      <circle class="ring" cx="200" cy="200" r="150"/>
+      <circle class="ring" cx="200" cy="200" r="184"/>
+      <circle class="sun" cx="200" cy="200" r="18"/>
+      <g class="orbit o1"><circle class="planet" cx="262" cy="200" r="5"/></g>
+      <g class="orbit o2"><circle class="moon" cx="200" cy="94" r="9"/></g>
+      <g class="orbit o3"><circle class="accent" cx="94" cy="306" r="7"/></g>
+      <g class="orbit o4"><circle class="planet" cx="384" cy="200" r="10"/></g>
+    </svg>
+  </section>
+
+  <section aria-labelledby="day-h">
+    <div class="o-day">
+      <figure style="margin:0">
+        <div class="o-phone" aria-hidden="true">
+          <p class="o-date" id="phone-date">Saturday, 28 November</p>
+          <p class="o-greet" id="phone-greet">Good evening</p>
+          <p class="o-line">Today is a good day to step forward and let yourself be seen.</p>
+          <ul class="o-areas">
+            <li>Relationships <b>Warm</b></li>
+            <li>Energy <b>Steady</b></li>
+            <li>Focus <b>Clear</b></li>
+          </ul>
+          <p class="o-hint">Tap the sky to read your day in full.</p>
+        </div>
+        <figcaption class="o-caption">An example day. Yours is written from your own chart.</figcaption>
+      </figure>
+      <div class="o-day-copy">
+        <div class="o-head" style="margin-bottom:20px">
+          <h2 id="day-h">Your day, at a glance</h2>
+        </div>
+        <p>Open Orrery and you see one line about today, written from today's sky and your birth chart. Below it, three words tell you how relationships, energy and focus look.</p>
+        <p>Tap any of them for the fuller reading and a small, practical tip. If you like, Orrery can send you that one line each morning.</p>
+        <p>No dense dashboards and no astrology jargon to decode. It reads in a few seconds.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="deep-h">
+    <div class="o-head">
+      <h2 id="deep-h">Simple by default, deep by choice</h2>
+      <p>You don't need to know any astrology to use Orrery. When you're curious, every layer is there to explore.</p>
+    </div>
+    <div class="o-layers">
+      <div>
+        <span class="depth">Start here</span>
+        <h3>Your Sun, Moon and Rising</h3>
+        <p>Enter your birth date, time and place, and get your three key signs in plain language straight away. Don't know your birth time? You still get your Sun, Moon, planets and daily readings.</p>
+      </div>
+      <div>
+        <span class="depth">Go further</span>
+        <h3>Your birth chart</h3>
+        <p>Every planet at the moment you were born, and how they connect. A written reading tells your chart as one story, from who you are at heart to the links between your planets.</p>
+      </div>
+      <div>
+        <span class="depth">All the way down</span>
+        <h3>Why today feels this way</h3>
+        <p>See which of today's planets are touching your chart, what each one touches and how close it is to exact, strongest first.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="privacy-h">
+    <div class="o-privacy">
+      <div>
+        <h2 id="privacy-h">Your birth details stay on this phone.</h2>
+      </div>
+      <ul>
+        <li><strong>No account needed</strong><span>Open the app and start. There's nothing to sign up for.</span></li>
+        <li><strong>No ads and no tracking</strong><span>Your birth details are stored only on your phone and never sent anywhere.</span></li>
+        <li><strong>Birthplace search works offline</strong><span>About 236,000 places are built in, with local names and other spellings, so your birthplace never has to leave the device.</span></li>
+        <li><strong>Accurate by design</strong><span>Planet positions come from NASA JPL's DE440 ephemeris, with historical time zones and clock changes handled for you.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="plans-h">
+    <div class="o-head">
+      <h2 id="plans-h">Free, with more when you want it</h2>
+      <p>Your chart, your signs and your day's message stay free. Premium opens the detail behind them.</p>
+    </div>
+    <div class="o-plans">
+      <div class="o-plan">
+        <h3>Free</h3>
+        <p>A genuinely useful astrology app, with no ads.</p>
+        <ul>
+          <li>Your Sun, Moon and Rising signs</li>
+          <li>Your birth chart</li>
+          <li>A chart reading of your core: how your Sun, Moon and Rising work together</li>
+          <li>Your daily reading and morning line</li>
+          <li>Relationships, energy and focus for each day</li>
+          <li>Share your Sun, Moon and Rising as a story card</li>
+        </ul>
+      </div>
+      <div class="o-plan premium">
+        <h3>Premium</h3>
+        <p>Depth, not paywalls on the basics.</p>
+        <ul>
+          <li>The full chart reading: where your energy goes, your key connections and every planet</li>
+          <li>Why today feels this way: the planets behind your day</li>
+          <li>The exact degree and house of every planet</li>
+          <li>How your planets connect, and what each link means</li>
+          <li>Your love, mind, work and growth themes</li>
+          <li>New features as they arrive</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="o-close" aria-labelledby="close-h">
+    <h2 id="close-h">Meet your sky.</h2>
+    <p class="o-lede" style="margin:0 auto">Free on Android. The iPhone version is on its way.</p>
+    <div class="o-get">
+      <a class="o-store" href="https://play.google.com/store/apps/details?id=app.orrery.orrery">Get it on Google Play</a>
+    </div>
+    <nav class="o-legal" aria-label="Orrery legal">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+      <a href="mailto:hello@dangeonstudio.com">Contact</a>
+    </nav>
+  </section>
 </main>
+
+<footer class="ds-foot">
+  <span>© 2026 Dangeon Studio</span>
+  <nav aria-label="Footer">
+    <a href="/">Dangeon Studio</a>
+    <a href="/orrery/">Orrery</a>
+    <a href="/verimeet/">VeriMeet</a>
+    <a href="mailto:hello@dangeonstudio.com">hello@dangeonstudio.com</a>
+  </nav>
+</footer>
+
+<script>
+  // The example phone shows today's date and a greeting for the visitor's time of day.
+  (function(){
+    var d=new Date(),h=d.getHours();
+    try{document.getElementById('phone-date').textContent=d.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});}catch(e){}
+    document.getElementById('phone-greet').textContent=h>=5&&h<12?'Good morning':h>=12&&h<17?'Good afternoon':h>=17&&h<22?'Good evening':'Good night';
+  })();
+</script>
 </body>
 </html>

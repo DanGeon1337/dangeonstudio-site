@@ -3,24 +3,173 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VeriMeet</title>
-<meta name="description" content="Verified people, real meetups in public places.">
-<link rel="stylesheet" href="style.css">
+<title>VeriMeet: Verified people, real meetups</title>
+<meta name="description" content="VeriMeet matches ID-verified people for a date or a small friend group each week, with a real plan at a public place. No swiping. Join the waitlist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..750&family=Inter:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap">
+<link rel="stylesheet" href="/studio.css">
+<link rel="stylesheet" href="/verimeet/verimeet.css">
 </head>
-<body>
+<body class="vm">
+<div class="vm-hero-wrap vm-hero">
+  <header class="ds-bar">
+    <a class="ds-wordmark" href="/" aria-label="Dangeon Studio home">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="1.5" y="1.5" width="25" height="25" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><rect x="11" y="13.5" width="6" height="13" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+      Dangeon Studio
+    </a>
+    <nav class="ds-nav" aria-label="Main">
+      <a href="/orrery/">Orrery</a>
+      <a href="/verimeet/" aria-current="page">VeriMeet</a>
+      <a href="mailto:hello@dangeonstudio.com">Contact</a>
+    </nav>
+  </header>
+
+  <div class="vm-hero-in">
+    <div>
+      <h1>Meet verified people, in person.</h1>
+      <p>Busy week? We pick the person and the plan. You just show up this weekend. No swiping.</p>
+      <a class="vm-btn" href="#waitlist">Join the waitlist</a>
+      <span class="vm-us">VeriMeet is starting in the US, one city at a time.</span>
+    </div>
+    <div class="vm-match" aria-label="An example match: Maya, 29, ID verified. Coffee on Saturday at 11 am, about halfway between you." role="img">
+      <p class="vm-when">Wednesday, 7:00 pm</p>
+      <h2>Your match this week</h2>
+      <div class="vm-who">
+        <span class="vm-avatar">M</span>
+        <div><strong>Maya, 29</strong><span class="vm-badge">✓ ID verified</span></div>
+      </div>
+      <p class="vm-likes">You both like hiking, film photography and Thai food.</p>
+      <ul class="vm-plan">
+        <li><b>Saturday, 11:00 am</b></li>
+        <li>Coffee at Little Oak Café, about halfway between you</li>
+        <li>$ per person. Everyone pays for themselves.</li>
+      </ul>
+      <div class="vm-actions"><span class="yes">I'll be there</span><span class="no">Pass</span></div>
+    </div>
+    <p class="vm-caption">An example match.</p>
+  </div>
+</div>
+
 <main>
-<header><a class="brand" href="./"><span class="mark" aria-hidden="true">✓</span>VeriMeet</a></header>
-<h1>Meet verified people, in person.</h1>
-<p>No swiping. Every member passes an ID check. Each week VeriMeet matches you for a date or a small friend group at a public place.</p>
-<ul>
-<li><a href="privacy/">Privacy Policy</a></li>
-<li><a href="health-data/">Consumer Health Data Privacy Policy</a></li>
-<li><a href="terms/">Terms of Use</a></li>
-<li><a href="safety/">Safety and community standards</a></li>
-<li><a href="delete/">Delete your account</a></li>
-<li><a href="mailto:hello@dangeonstudio.com">Contact us</a></li>
-</ul>
-<footer>© 2026 Dangeon Studio</footer>
+  <section aria-labelledby="how-h">
+    <div class="vm-head">
+      <h2 id="how-h">How it works</h2>
+      <p>No profiles to scroll and no chats that go nowhere. Every match comes with a plan.</p>
+    </div>
+    <ol class="vm-steps">
+      <li><h3>Answer the questions</h3><p>Six short parts, about 10 minutes. What you love, down to the kind of coffee, and what you're looking for. Joining is free.</p></li>
+      <li><h3>Your city opens</h3><p>Matching only works when enough people live close by, so each city opens once 300 people there have joined. Invite friends to get there sooner.</p></li>
+      <li><h3>Verify your ID</h3><p>A quick selfie and ID check, about 2 minutes. A small one-time fee covers the ID and sex offender registry checks.</p></li>
+      <li><h3>Get a match, then meet</h3><p>Every Wednesday at 7 pm. If you both say yes, the plan is set: a time you're both free, at a place you'll both like.</p></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="modes-h">
+    <div class="vm-head">
+      <h2 id="modes-h">A date, or new friends</h2>
+      <p>One date or one friend group a week, planned for you. Most meetups happen Friday evening to Sunday.</p>
+    </div>
+    <div class="vm-modes">
+      <div class="vm-mode date">
+        <h3>Dates</h3>
+        <p>A one-on-one first date with someone picked for things you both like, at a café, park or restaurant about halfway between you.</p>
+      </div>
+      <div class="vm-mode friends">
+        <h3>Friends</h3>
+        <p>A small group of people with shared interests. Everyone votes on the place, and we go with the one most of you choose.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="safety-h">
+    <div class="vm-safety">
+      <div class="vm-head" style="margin:0">
+        <h2 id="safety-h">Everyone you meet is who they say they are</h2>
+        <p>Safety isn't a Premium feature. Every member gets the same checks. <a href="safety/">Read our safety standards</a>.</p>
+      </div>
+      <ul>
+        <li><div><strong>ID-verified and registry-checked</strong><span>Every member passes an ID check and is checked against sex offender registries.</span></div></li>
+        <li><div><strong>The person who shows up looks like their photo</strong><span>Your main photo is compared with the selfie from your ID check.</span></div></li>
+        <li><div><strong>Matches see only what they need</strong><span>First name, age, photos and interests. Never your last name, exact location or ID.</span></div></li>
+        <li><div><strong>Public places, with help one tap away</strong><span>Every plan is somewhere public. An "I'm here" check-in tells your match you made it.</span></div></li>
+        <li><div><strong>Block means never again</strong><span>People you block never meet you again, not as a match and not in a group. They aren't told.</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="waitlist" aria-labelledby="wait-h">
+    <div class="vm-wait">
+      <div>
+        <h2 id="wait-h">Get VeriMeet in your city</h2>
+        <p>Leave your email and your town. We'll tell you when you can join, and the towns with the most people on the list help us decide where to start.</p>
+        <p class="vm-note">We only use your email to tell you about VeriMeet. To leave the list, email <a href="mailto:hello@dangeonstudio.com?subject=Leave%20the%20waitlist">hello@dangeonstudio.com</a>. See our <a href="privacy/#keep">Privacy Policy</a> for how long we keep it.</p>
+      </div>
+      <form class="vm-form" id="vm-form" novalidate>
+        <label>Email
+          <input type="email" name="email" autocomplete="email" required maxlength="254" placeholder="you@example.com">
+        </label>
+        <label>Town or city <small>Optional, for example Portland, OR</small>
+          <input type="text" name="city" autocomplete="address-level2" maxlength="80">
+        </label>
+        <div class="vm-hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <button class="vm-btn" type="submit">Join the waitlist</button>
+        <p class="vm-status" id="vm-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <nav class="vm-legal" aria-label="VeriMeet legal">
+      <a href="privacy/">Privacy Policy</a>
+      <a href="health-data/">Consumer Health Data Privacy Policy</a>
+      <a href="terms/">Terms of Use</a>
+      <a href="safety/">Safety and community standards</a>
+      <a href="delete/">Delete your account</a>
+      <a href="mailto:hello@dangeonstudio.com">Contact us</a>
+    </nav>
+  </section>
 </main>
+
+<footer class="ds-foot">
+  <span>© 2026 Dangeon Studio</span>
+  <nav aria-label="Footer">
+    <a href="/">Dangeon Studio</a>
+    <a href="/orrery/">Orrery</a>
+    <a href="/verimeet/">VeriMeet</a>
+    <a href="mailto:hello@dangeonstudio.com">hello@dangeonstudio.com</a>
+  </nav>
+</footer>
+
+<script>
+(function(){
+  // Signups go to VeriMeet's Supabase project through join_waitlist().
+  // The publishable key is public by design: the list itself can't be read with it.
+  var URL_ = 'https://juhlbyzkglqjwwgizlix.supabase.co/rest/v1/rpc/join_waitlist';
+  var KEY = 'sb_publishable_U0YX_jtI3p_QRJwT9qPUJQ_RZ-v-iQ3';
+  var form = document.getElementById('vm-form'), status = document.getElementById('vm-status');
+  var btn = form.querySelector('button');
+
+  function done(){
+    form.innerHTML = '<div class="vm-done" role="status"><strong>You’re on the waitlist.</strong>We’ll email you when you can join VeriMeet.</div>';
+  }
+  function fail(msg){ status.className = 'vm-status err'; status.textContent = msg; btn.disabled = false; btn.textContent = 'Join the waitlist'; }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = form.email.value.trim(), city = form.city.value.trim();
+    if (form.website.value) { done(); return; }          // a bot filled the hidden field
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { fail('Enter a valid email address.'); form.email.focus(); return; }
+    btn.disabled = true; btn.textContent = 'Joining…'; status.textContent = '';
+    fetch(URL_, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', 'apikey': KEY},
+      body: JSON.stringify({p_email: email, p_city: city || null})
+    }).then(function(r){
+      if (r.ok) { done(); return; }
+      return r.json().then(function(j){
+        fail(j && /valid email|80 characters/.test(j.message || '') ? j.message : 'That didn’t go through. Try again in a moment.');
+      }, function(){ fail('That didn’t go through. Try again in a moment.'); });
+    }).catch(function(){ fail('That didn’t go through. Check your connection and try again.'); });
+  });
+})();
+</script>
 </body>
 </html>

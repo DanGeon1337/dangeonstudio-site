@@ -1,0 +1,114 @@
+/* VeriMeet landing page. Colors and fonts follow the app's "Lagoon" theme. */
+:root{--bg:#EAF5EC;--ink:#14271E;--sub:#46594F;--accent:#22724F;--on-accent:#FFFFFF;--card:#FFFFFF;--border:#CFE2D4;
+  --field:#FFFFFF;--field-border:#B4CCBB;--hero:#14271E;--hero-ink:#EAF5EC;--hero-sub:#CFE2D6;--link:#22724F;
+  --green-tint:#D6EBDD;--green-ink:#22724F;--pink-tint:#FBDDE6;--pink-ink:#B23A66;--blue-tint:#DCE7FA;--blue-ink:#2F5EA6;--pink:#F5A9C2;
+  --display:"Space Grotesk",system-ui,sans-serif;--body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#10241B;--ink:#EAF5EC;--sub:#B9CCBF;--accent:#F5A9C2;--on-accent:#10241B;--card:#173126;--border:#2A4639;
+  --field:#173126;--field-border:#4A6B5B;--hero:#1F2F4A;--hero-ink:#EAF5EC;--hero-sub:#C9D6EE;--link:#F5A9C2;
+  --green-tint:#1C3A2B;--green-ink:#8ED6A8;--pink-tint:#43233A;--pink-ink:#F5A9C2;--blue-tint:#1F2F4A;--blue-ink:#A5C3F2}}
+:root[data-theme="dark"]{--bg:#10241B;--ink:#EAF5EC;--sub:#B9CCBF;--accent:#F5A9C2;--on-accent:#10241B;--card:#173126;--border:#2A4639;
+  --field:#173126;--field-border:#4A6B5B;--hero:#1F2F4A;--hero-ink:#EAF5EC;--hero-sub:#C9D6EE;--link:#F5A9C2;
+  --green-tint:#1C3A2B;--green-ink:#8ED6A8;--pink-tint:#43233A;--pink-ink:#F5A9C2;--blue-tint:#1F2F4A;--blue-ink:#A5C3F2}
+
+*{box-sizing:border-box}
+body.vm{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body)}
+.vm main{max-width:1040px;margin:0 auto;padding:0 16px}
+.vm a{color:var(--link)}
+.vm a:focus-visible,.vm button:focus-visible,.vm input:focus-visible{outline:3px solid var(--blue-ink);outline-offset:3px}
+.vm h1,.vm h2,.vm h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.1}
+.vm section{padding:72px 0}
+.vm section+section{border-top:1px solid var(--border)}
+.vm-btn{display:inline-block;padding:14px 26px;border-radius:14px;background:var(--accent);color:var(--on-accent)!important;font:600 16px var(--body);
+  text-decoration:none;border:0;cursor:pointer}
+.vm-btn:hover{filter:brightness(1.08)}
+
+/* hero: dark band, like the app's hero card */
+.vm-hero{background:var(--hero);color:var(--hero-ink)}
+.vm-hero .vm-hero-in{max-width:1040px;margin:0 auto;padding:56px 16px 72px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.vm-hero h1{font-size:clamp(44px,6.4vw,76px);margin:0 0 20px;font-weight:700}
+.vm-hero p{color:var(--hero-sub);font-size:19px;max-width:30em;margin:0}
+.vm-hero .vm-btn{margin-top:32px;background:var(--pink);color:#14271E!important}
+.vm-hero .vm-us{display:block;margin-top:14px;font-size:14px;color:var(--hero-sub)}
+body.vm>.ds-bar{color:var(--ink)}
+.vm-hero-wrap .ds-bar{color:var(--hero-ink)}
+
+/* the match card: what lands on Wednesday at 7 pm */
+.vm-match{background:var(--card);color:var(--ink);border-radius:28px;padding:24px;box-shadow:0 24px 60px -24px rgba(0,0,0,.55);max-width:400px;justify-self:center;width:100%}
+.vm-when{font-size:13px;color:var(--sub);margin:0}
+.vm-match h2{font-size:22px;margin:2px 0 18px}
+.vm-who{display:flex;gap:14px;align-items:center}
+.vm-avatar{width:56px;height:56px;border-radius:50%;background:var(--pink-tint);color:var(--pink-ink);display:grid;place-items:center;font:700 22px var(--display);flex:none}
+.vm-who strong{font:600 19px var(--display);display:block}
+.vm-badge{display:inline-flex;align-items:center;gap:6px;margin-top:2px;padding:2px 10px;border-radius:999px;background:var(--green-tint);color:var(--green-ink);font-size:13px;font-weight:600}
+.vm-likes{margin:16px 0 0;font-size:14px;color:var(--sub)}
+.vm-plan{list-style:none;margin:16px 0 0;padding:14px 16px;border-radius:16px;background:var(--blue-tint);color:var(--ink);font-size:15px;display:grid;gap:6px}
+.vm-plan b{color:var(--blue-ink);font-weight:600}
+.vm-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.vm-actions span{display:block;text-align:center;padding:12px;border-radius:14px;font-weight:600;font-size:15px}
+.vm-actions .yes{background:var(--accent);color:var(--on-accent)}
+.vm-actions .no{border:1.5px solid var(--border);color:var(--sub)}
+.vm-caption{grid-column:2;justify-self:center;font-size:13px;color:var(--hero-sub);margin:-36px 0 0}
+
+/* section heads */
+.vm-head{max-width:34em;margin-bottom:36px}
+.vm-head h2{font-size:clamp(32px,4.2vw,44px);margin:0 0 10px}
+.vm-head p{color:var(--sub);margin:0}
+
+/* how it works: a real sequence */
+.vm-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;counter-reset:step}
+.vm-steps li{counter-increment:step;border-top:3px solid var(--accent);padding-top:16px}
+.vm-steps li::before{content:counter(step);font:700 15px var(--display);color:var(--accent)}
+.vm-steps h3{font-size:21px;margin:6px 0 8px}
+.vm-steps p{margin:0;color:var(--sub);font-size:16px}
+
+/* date or friends */
+.vm-modes{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.vm-mode{border-radius:24px;padding:28px}
+.vm-mode.date{background:var(--pink-tint)}
+.vm-mode.friends{background:var(--green-tint)}
+.vm-mode h3{font-size:26px;margin:0 0 8px}
+.vm-mode p{margin:0}
+
+/* safety */
+.vm-safety{display:grid;grid-template-columns:1fr 1.3fr;gap:32px 56px;align-items:start}
+.vm-safety ul{list-style:none;margin:0;padding:0}
+.vm-safety li{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:14px 0;border-bottom:1px solid var(--border)}
+.vm-safety li::before{content:"✓";font-weight:700;color:var(--green-ink)}
+.vm-safety li:first-child{padding-top:0}
+.vm-safety li span{color:var(--sub);font-size:16px;display:block}
+
+/* waitlist */
+.vm-wait{background:var(--card);border:1px solid var(--border);border-radius:28px;padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:32px 48px;align-items:start}
+.vm-wait h2{font-size:clamp(30px,4vw,40px);margin:0 0 12px}
+.vm-wait p{margin:0 0 12px;color:var(--sub)}
+.vm-form{display:grid;gap:16px}
+.vm-form label{font-weight:600;font-size:15px;display:grid;gap:6px}
+.vm-form label small{font-weight:400;color:var(--sub)}
+.vm-form input{font:16px var(--body);padding:13px 14px;border-radius:12px;border:1.5px solid var(--field-border);background:var(--field);color:var(--ink);width:100%}
+.vm-form .vm-btn{justify-self:start}
+.vm-form .vm-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.vm-note{font-size:13px;color:var(--sub);margin:0}
+.vm-status{margin:0;font-weight:600;min-height:1.6em}
+.vm-status.ok{color:var(--green-ink)}
+.vm-status.err{color:var(--pink-ink)}
+.vm-done{background:var(--green-tint);border-radius:16px;padding:20px}
+.vm-done strong{font:600 20px var(--display);display:block;margin-bottom:4px}
+
+/* legal */
+.vm-legal{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:15px;padding:32px 0 0}
+
+@media (max-width:860px){
+  .vm-hero .vm-hero-in{grid-template-columns:1fr;padding:32px 16px 56px;gap:40px}
+  .vm-caption{grid-column:1;margin:-28px 0 0}
+  .vm-steps{grid-template-columns:1fr 1fr}
+  .vm-modes,.vm-safety,.vm-wait{grid-template-columns:1fr}
+  .vm-wait{padding:24px}
+  .vm section{padding:56px 0}
+}
+@media (max-width:520px){.vm-steps{grid-template-columns:1fr}}
+
+/* inside the dark hero: header links and the light match card keep their own colors */
+.vm-hero .ds-bar a{color:var(--hero-ink)}
+.vm-hero .vm-match p{color:var(--sub);font-size:14px;max-width:none}
+.vm-hero .vm-match p.vm-when{font-size:13px}
