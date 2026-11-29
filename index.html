@@ -4,18 +4,75 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dangeon Studio</title>
-<link rel="stylesheet" href="style.css">
+<meta name="description" content="Dangeon Studio is an independent studio making small, calm apps and games, including Orrery and VeriMeet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
+<link rel="stylesheet" href="/studio.css">
 </head>
-<body>
+<body class="ds-home">
+<header class="ds-bar">
+  <a class="ds-wordmark" href="/" aria-label="Dangeon Studio home">
+    <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="1.5" y="1.5" width="25" height="25" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><rect x="10" y="12" width="8" height="16" fill="currentColor"/><rect x="11.5" y="13.5" width="5" height="13" fill="var(--ds-paper)"/></svg>
+    Dangeon Studio
+  </a>
+  <nav class="ds-nav" aria-label="Main">
+    <a href="#projects">Projects</a>
+    <a href="#about">About</a>
+    <a href="mailto:hello@dangeonstudio.com">Contact</a>
+  </nav>
+</header>
+
 <main>
-<div class="label">Dangeon Studio</div>
-<h1>Dangeon Studio</h1>
-<p class="muted">Small, calm apps and games.</p>
-<a class="card" href="/orrery/">
-<img src="orrery/icon.png" alt="">
-<span><strong>Orrery</strong><span class="muted">A calm, private astrology app.</span></span>
-</a>
-<p class="muted" style="margin-top:40px">Contact: <a href="mailto:hello@dangeonstudio.com">hello@dangeonstudio.com</a></p>
+  <section class="ds-hero">
+    <h1>Small, calm apps and games.</h1>
+    <p>Dangeon Studio is an independent studio. Every project is its own room. Step into one to see what it does.</p>
+  </section>
+
+  <section class="ds-map" id="projects" aria-labelledby="projects-h">
+    <h2 id="projects-h">Projects</h2>
+    <ul class="ds-rooms">
+      <li class="ds-room orrery door-r">
+        <a href="/orrery/">
+          <img src="/orrery/icon.png" alt="">
+          <h3>Orrery</h3>
+          <p>A calm, private astrology app. Your daily reading at a glance, with your full birth chart a tap away. Your chart stays on your phone.</p>
+          <span class="ds-status">Free on Google Play. iPhone coming soon.</span>
+        </a>
+      </li>
+      <li class="ds-corridor" aria-hidden="true"></li>
+      <li class="ds-room veri door-l door-r">
+        <a href="/verimeet/">
+          <span class="ds-glyph" aria-hidden="true">✓</span>
+          <h3>VeriMeet</h3>
+          <p>Verified people, real meetups. Every member passes an ID check, and each week you're matched for a date or a small friend group at a public place. No swiping.</p>
+          <span class="ds-status">In development. Join the waitlist.</span>
+        </a>
+      </li>
+      <li class="ds-corridor" aria-hidden="true"></li>
+      <li class="ds-room next door-l">
+        <h3>Next room</h3>
+        <p>Something new is being built here.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="ds-about" id="about" aria-labelledby="about-h">
+    <h2 id="about-h">About the studio</h2>
+    <div>
+      <p>Dangeon Studio makes apps that do one thing well and then get out of your way. No dark patterns, no endless feeds, and only the data a feature actually needs.</p>
+      <p>Questions, press or partnerships: <a href="mailto:hello@dangeonstudio.com">hello@dangeonstudio.com</a></p>
+    </div>
+  </section>
 </main>
+
+<footer class="ds-foot">
+  <span>© 2026 Dangeon Studio</span>
+  <nav aria-label="Footer">
+    <a href="/orrery/">Orrery</a>
+    <a href="/verimeet/">VeriMeet</a>
+    <a href="mailto:hello@dangeonstudio.com">hello@dangeonstudio.com</a>
+  </nav>
+</footer>
 </body>
 </html>

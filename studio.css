@@ -1,0 +1,92 @@
+/* Dangeon Studio: shared header, footer and studio home.
+   Product pages load this alongside their own stylesheet for the shared header and footer. */
+:root{
+  --ds-paper:#E8EBEF;      /* cool map paper */
+  --ds-ink:#1C2230;        /* slate ink */
+  --ds-sub:#556070;
+  --ds-wall:#1C2230;       /* room walls on the map */
+  --ds-dot:#C4CBD5;        /* floor grid */
+  --ds-orrery:#2E1F4D; --ds-orrery-ink:#F1E8FA; --ds-gold:#E2BC72;
+  --ds-veri:#2F6B4F;   --ds-veri-ink:#EEF8F2;   --ds-pink:#F2A7BB;
+  --ds-focus:#3B6FD8;
+  --ds-font:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ds-paper:#151A22;--ds-ink:#E4E8EE;--ds-sub:#9AA5B5;--ds-wall:#C9D1DC;--ds-dot:#283040;--ds-focus:#8EB0FF;
+}}
+:root[data-theme="dark"]{--ds-paper:#151A22;--ds-ink:#E4E8EE;--ds-sub:#9AA5B5;--ds-wall:#C9D1DC;--ds-dot:#283040;--ds-focus:#8EB0FF}
+
+/* ---------- shared header and footer ---------- */
+.ds-bar{font-family:var(--ds-font);display:flex;align-items:center;justify-content:space-between;gap:16px;
+  max-width:1040px;margin:0 auto;padding:20px 16px}
+.ds-wordmark{display:flex;white-space:nowrap;align-items:center;gap:10px;color:inherit;text-decoration:none;font-weight:700;font-size:18px;letter-spacing:-.01em}
+.ds-wordmark svg{width:28px;height:28px;flex:none}
+.ds-nav{display:flex;gap:20px;font-size:15px}
+.ds-nav a{color:inherit;text-decoration:none;opacity:.8}
+.ds-nav a:hover,.ds-nav a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.ds-foot{font-family:var(--ds-font);max-width:1040px;margin:0 auto;padding:40px 16px 48px;display:flex;flex-wrap:wrap;
+  justify-content:space-between;gap:16px 32px;font-size:14px;opacity:.85}
+.ds-foot nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+.ds-foot a{color:inherit}
+:where(.ds-bar,.ds-foot,.ds-home) a:focus-visible{outline:3px solid var(--ds-focus);outline-offset:3px;border-radius:4px}
+
+/* ---------- studio home ---------- */
+*{box-sizing:border-box}
+body.ds-home{margin:0;background:var(--ds-paper);color:var(--ds-ink);font:17px/1.6 var(--ds-font)}
+.ds-home main{max-width:1040px;margin:0 auto;padding:0 16px}
+.ds-hero{padding:72px 0 48px;max-width:760px}
+.ds-hero h1{font-size:clamp(44px,8vw,92px);line-height:.98;letter-spacing:-.035em;font-weight:750;margin:0;
+  font-variation-settings:"opsz" 96}
+.ds-hero p{font-size:20px;color:var(--ds-sub);max-width:34em;margin:24px 0 0}
+
+/* The map: each project is a room, joined by corridors. A new project adds a room. */
+.ds-map{position:relative;padding:40px 0 56px;
+  background-image:radial-gradient(var(--ds-dot) 1.4px,transparent 1.6px);background-size:24px 24px;background-position:-4px -4px}
+.ds-map h2{font-size:15px;font-weight:600;color:var(--ds-sub);margin:0 0 20px}
+.ds-rooms{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 56px 1fr 56px .7fr;align-items:center}
+.ds-corridor{height:22px;border-block:3px solid var(--ds-wall);background:var(--ds-paper)}
+.ds-room{position:relative;border:3px solid var(--ds-wall);border-radius:6px;min-height:300px}
+.ds-room>a{display:flex;flex-direction:column;height:100%;min-height:294px;padding:24px;text-decoration:none;color:inherit;border-radius:3px}
+.ds-room img,.ds-room .ds-glyph{width:64px;height:64px;border-radius:16px;flex:none}
+.ds-room h3{font-size:30px;line-height:1.1;letter-spacing:-.02em;margin:20px 0 6px;font-weight:700}
+.ds-room p{margin:0;font-size:16px;line-height:1.5;opacity:.88;max-width:26em}
+.ds-status{margin-top:auto;padding-top:24px;font-size:15px;font-weight:600}
+.ds-room>a:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.ds-room>a:focus-visible{outline:3px solid var(--ds-focus);outline-offset:4px}
+/* doorways: a gap in the wall where a corridor meets the room */
+.ds-room::before,.ds-room::after{content:"";position:absolute;top:50%;width:3px;height:22px;margin-top:-11px;background:inherit;display:none}
+.ds-room.door-l::before{display:block;left:-3px}
+.ds-room.door-r::after{display:block;right:-3px}
+
+.ds-room.orrery{background:var(--ds-orrery);color:var(--ds-orrery-ink)}
+.ds-room.orrery .ds-status{color:var(--ds-gold)}
+.ds-room.veri{background:var(--ds-veri);color:var(--ds-veri-ink)}
+.ds-room.veri .ds-status{color:var(--ds-pink)}
+.ds-room.veri .ds-glyph{display:grid;place-items:center;background:var(--ds-veri-ink);color:var(--ds-veri);font-size:34px;font-weight:700}
+.ds-room.next{border-style:dashed;background:transparent;color:var(--ds-sub);min-height:200px;display:flex;flex-direction:column;justify-content:center;padding:24px}
+.ds-room.next h3{font-size:22px;margin:0 0 6px;color:var(--ds-ink)}
+
+.ds-about{display:grid;grid-template-columns:1fr 1.4fr;gap:24px 48px;padding:64px 0 24px;border-top:3px solid var(--ds-wall);margin-top:8px}
+.ds-about h2{font-size:28px;line-height:1.15;letter-spacing:-.02em;margin:0}
+.ds-about p{margin:0 0 14px;max-width:36em}
+.ds-about a{color:inherit}
+
+/* one orchestrated moment: rooms light up in order, like torches along a corridor */
+@media (prefers-reduced-motion:no-preference){
+  .ds-room.orrery,.ds-room.veri{animation:ds-light .7s ease-out both}
+  .ds-room.veri{animation-delay:.35s}
+  @keyframes ds-light{from{filter:brightness(.35) saturate(.4)}to{filter:none}}
+}
+
+@media (max-width:820px){
+  .ds-hero{padding:40px 0 32px}
+  .ds-rooms{grid-template-columns:1fr}
+  .ds-corridor{width:22px;height:40px;border-block:0;border-inline:3px solid var(--ds-wall);justify-self:center}
+  .ds-room{min-height:0}
+  .ds-room>a{min-height:0}
+  .ds-room.door-l::before{left:50%;top:-3px;margin:0 0 0 -11px;width:22px;height:3px}
+  .ds-room.door-r::after{right:auto;left:50%;top:auto;bottom:-3px;margin:0 0 0 -11px;width:22px;height:3px}
+  .ds-about{grid-template-columns:1fr;padding-top:40px}
+  .ds-nav{gap:14px;font-size:14px}
+  .ds-room.next{min-height:0}
+}
