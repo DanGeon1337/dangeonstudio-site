@@ -107,7 +107,7 @@
       </div>
       <form class="vm-form" id="vm-form" novalidate>
         <label>Email
-          <input type="email" name="email" autocomplete="email" required maxlength="254" placeholder="you@example.com">
+          <input type="email" name="email" autocomplete="email" inputmode="email" required maxlength="254" placeholder="you@example.com" aria-describedby="vm-status">
         </label>
         <label>Town or city <small>Optional, for example Portland, OR</small>
           <input type="text" name="city" autocomplete="address-level2" maxlength="80">
@@ -156,7 +156,8 @@
     e.preventDefault();
     var email = form.email.value.trim(), city = form.city.value.trim();
     if (form.website.value) { done(); return; }          // a bot filled the hidden field
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { fail('Enter a valid email address.'); form.email.focus(); return; }
+    if (/^[+0-9() .-]{7,}$/.test(email)) { fail('That looks like a phone number. Enter your email address instead.'); form.email.focus(); return; }
+    if (!/^[^@\s]+@[^@\s.]+(\.[^@\s.]+)*\.[a-z][a-z0-9-]+$/i.test(email)) { fail('Enter a valid email address, like name@example.com.'); form.email.focus(); return; }
     btn.disabled = true; btn.textContent = 'Joining…'; status.textContent = '';
     fetch(URL_, {
       method: 'POST',
@@ -165,7 +166,7 @@
     }).then(function(r){
       if (r.ok) { done(); return; }
       return r.json().then(function(j){
-        fail(j && /valid email|80 characters/.test(j.message || '') ? j.message : 'That didn’t go through. Try again in a moment.');
+        fail(j && /valid email|phone number|80 characters|Too many/.test(j.message || '') ? j.message : 'That didn’t go through. Try again in a moment.');
       }, function(){ fail('That didn’t go through. Try again in a moment.'); });
     }).catch(function(){ fail('That didn’t go through. Check your connection and try again.'); });
   });
