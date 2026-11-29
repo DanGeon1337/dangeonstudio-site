@@ -64,25 +64,14 @@
 
   <section aria-labelledby="day-h">
     <div class="o-day">
-      <figure style="margin:0">
-        <div class="o-phone" aria-hidden="true">
-          <p class="o-date" id="phone-date">Saturday, 28 November</p>
-          <p class="o-greet" id="phone-greet">Good evening</p>
-          <p class="o-line">Today is a good day to step forward and let yourself be seen.</p>
-          <ul class="o-areas">
-            <li>Relationships <b>Warm</b></li>
-            <li>Energy <b>Steady</b></li>
-            <li>Focus <b>Clear</b></li>
-          </ul>
-          <p class="o-hint">Tap the sky to read your day in full.</p>
-        </div>
-        <figcaption class="o-caption">An example day. Yours is written from your own chart.</figcaption>
+      <figure class="o-shot o-shot-main">
+        <img src="/orrery/shots/today.webp" width="720" height="1300" alt="Orrery's Today screen: a greeting, one line about the day, today's sky, and three words for relationships, energy and focus.">
       </figure>
       <div class="o-day-copy">
         <div class="o-head" style="margin-bottom:20px">
           <h2 id="day-h">Your day, at a glance</h2>
         </div>
-        <p>Open Orrery and you see one line about today, written from today's sky and your birth chart. Below it, three words tell you how relationships, energy and focus look.</p>
+        <p>Open Orrery and you see one line about today, written from today's sky and your birth chart. Below it, the sky shows where the planets are right now, and three words tell you how relationships, energy and focus look.</p>
         <p>Tap any of them for the fuller reading and a small, practical tip. If you like, Orrery can send you that one line each morning.</p>
         <p>No dense dashboards and no astrology jargon to decode. It reads in a few seconds.</p>
       </div>
@@ -110,6 +99,16 @@
         <h3>Why today feels this way</h3>
         <p>See which of today's planets are touching your chart, what each one touches and how close it is to exact, strongest first.</p>
       </div>
+    </div>
+    <div class="o-gallery">
+      <figure class="o-shot">
+        <img src="/orrery/shots/chart.webp" width="720" height="1214" loading="lazy" alt="The birth chart screen: a chart wheel with every planet, and a card to read your chart.">
+        <figcaption class="o-caption">Your birth chart. Tap a planet to read about it.</figcaption>
+      </figure>
+      <figure class="o-shot">
+        <img src="/orrery/shots/reading.webp" width="720" height="1064" loading="lazy" alt="The chart reading screen: chapter one, your core, explaining how your Sun and Moon work together.">
+        <figcaption class="o-caption">Your chart reading, told as one story.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -184,13 +183,5 @@
   </nav>
 </footer>
 
-<script>
-  // The example phone shows today's date and a greeting for the visitor's time of day.
-  (function(){
-    var d=new Date(),h=d.getHours();
-    try{document.getElementById('phone-date').textContent=d.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});}catch(e){}
-    document.getElementById('phone-greet').textContent=h>=5&&h<12?'Good morning':h>=12&&h<17?'Good afternoon':h>=17&&h<22?'Good evening':'Good night';
-  })();
-</script>
 </body>
 </html>
