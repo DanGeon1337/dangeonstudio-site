@@ -105,3 +105,8 @@ body.orrery .ds-bar,body.orrery .ds-foot{color:var(--ink)}
   .o-layers>div+div{border-top:1px solid var(--line)}
   .orrery section{padding:56px 0}
 }
+
+.o-get .o-store{font-size:16px;line-height:1.4;text-align:center;padding:13px 21px;border:1px solid var(--btn)}
+.o-get .o-store + .o-store{background:transparent;color:var(--ink)!important;border-color:var(--accent)}
+.o-get small{flex-basis:100%;line-height:1.5}
+@media(max-width:520px){.o-get .o-store{flex:1 0 100%;box-sizing:border-box}}
