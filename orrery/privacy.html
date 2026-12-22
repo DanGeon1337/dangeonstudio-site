@@ -13,8 +13,8 @@
 <img class="mark" src="icon.png" alt="">
 <div class="label">Orrery</div>
 <h1>Privacy Policy</h1>
-<p class="muted">Last updated: 24 November 2026</p>
-<p>Orrery is an astrology app that works on your phone. In short: <strong>your birth details and everything calculated from them stay on your device.</strong> We don't have accounts, servers that receive your data, analytics, ads or trackers.</p>
+<p class="muted">Last updated: 22 December 2026</p>
+<p><strong>Your birth details and chart calculations stay on your device.</strong> Our native apps have no advertising or audience analytics. In Orrery Web you can choose whether to share limited usage counts.</p>
 <h2>Who we are</h2>
 <p>Orrery is made by Daniil Gerasimov, an independent developer trading as Dangeon Studio, based in Washington State, USA. For data protection law, we are the "controller" of the little personal data described below. Contact: <a href="mailto:hello@dangeonstudio.com">hello@dangeonstudio.com</a>.</p>
 <h2>Orrery in your browser</h2>
@@ -31,8 +31,27 @@
 <h2>Who else is involved</h2>
 <ul><li><strong>Apple and Google</strong> distribute the app and process payments, as independent controllers.</li><li><strong>Cloudflare</strong> forwards emails sent to <a href="mailto:hello@dangeonstudio.com">hello@dangeonstudio.com</a> to our inbox and provides our domain's DNS.</li><li><strong>GitHub</strong> hosts this website. Like any web host, it may briefly log technical data such as IP addresses for security.</li></ul>
 <p>These providers are based in the United States. Transfers of personal data from the EU or UK rely on the EU–US Data Privacy Framework or standard contractual clauses. We don't sell or share personal information, and we never use it for advertising.</p>
-<h2>Cookies and tracking</h2>
-<p>Neither the app nor this website uses cookies, analytics, advertising identifiers or tracking of any kind, so there is nothing to consent to. (Google Play's purchase diagnostics, described above, are Google's and are not used to track you across apps.)</p>
+<h2 id="analytics">Optional web analytics</h2>
+<p>When offered, analytics are off unless you choose Allow. With your consent, Orrery Web counts visits and openings of the Premium information screen by device group (iPhone, iPad, Android, desktop or other). We use these totals to decide which devices and features to prioritize. You can use the same features if you decline.</p>
+<p>We use Supabase to count these events. Each request sends the event and device group. As with any web request, Supabase processes network information including your IP address and browser headers and may keep separate operational logs under its <a href="https://supabase.com/privacy">privacy policy</a>. Our counter stores daily totals only. Each new event removes totals older than the latest 30 UTC days. It includes no visitor IDs, email, payment information, birth data or chart content. We do not use advertising cookies or track you across sites.</p>
+<p>We remember your choice in this browser for 180 days. If you allow analytics, temporary tab storage helps count each action once per day. To withdraw consent, choose Decline below in the same browser. This stops future counting and leaves past totals unchanged. Clearing site data also resets your choice but can erase your local chart. A Home Screen installation may store a separate choice.</p>
+<div id="choices" hidden><p id="state" role="status"></p><button type="button" value="yes">Allow analytics</button> <button type="button" value="no">Decline analytics</button></div>
+<script>
+const choices = document.getElementById('choices'), statusLine = document.getElementById('state');
+function updateChoice(value) {
+  try {
+    if (value) {
+      localStorage.setItem('orrery.stats.v1', JSON.stringify({value,until:Date.now()+180*86400000}));
+      sessionStorage.removeItem('orrery.counted');
+    }
+    const saved = JSON.parse(localStorage.getItem('orrery.stats.v1'));
+    statusLine.textContent = 'Web analytics in this browser are ' + (saved?.until>Date.now() && saved.value==='yes' ? 'on.' : 'off.');
+  } catch { statusLine.textContent = 'Browser storage is unavailable. Check your browser settings.'; }
+}
+choices.querySelectorAll('button').forEach(button => button.onclick = () => updateChoice(button.value));
+choices.hidden=false;
+updateChoice();
+</script>
 <h2>Marketing</h2>
 <p>We don't send marketing messages.</p>
 <h2>Deleting your data</h2>
