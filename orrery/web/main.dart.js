@@ -32606,6 +32606,7 @@ ayp:function ayp(a){this.a=a},
 ayo:function ayo(a){this.a=a},
 Nu(a){var s=A.aG(a,B.y,t.J)
 s.toString
+window.dispatchEvent(new Event("orrery-premium-info"))
 A.aaT(new A.aNZ(s),a,t.H)
 return},
 aNZ:function aNZ(a){this.a=a},
