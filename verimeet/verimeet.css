@@ -112,3 +112,8 @@ body.vm>.ds-bar{color:var(--ink)}
 .vm-hero .ds-bar a{color:var(--hero-ink)}
 .vm-hero .vm-match p{color:var(--sub);font-size:14px;max-width:none}
 .vm-hero .vm-match p.vm-when{font-size:13px}
+@media (max-width:420px){
+  .vm-hero .ds-bar{flex-wrap:wrap;row-gap:12px}
+  .vm-hero .ds-nav{flex-wrap:wrap}
+  .vm-legal a,.vm-note a{overflow-wrap:anywhere}
+}
